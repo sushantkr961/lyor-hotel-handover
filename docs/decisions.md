@@ -12,16 +12,17 @@
 8. **Status claims from others** (Rohan: "all eight look ready") are information only.
 9. **Out-of-scope rooms** (308, "mock-up only") are listed separately and never counted as held.
 10. **Unclear facts default to holding:** unknown severity means blocking, a missing inspection result means not passed, a missing kit status means partial, and two disagreeing results in the same minute mean hold.
-11. **A release that doesn't say which defect** counts only if the room has exactly one open defect.
-12. **Corrections use event times.** A message timestamped earlier than existing records is placed at its own time, not at the time it was pasted.
-13. If the AI is unavailable or returns something invalid, the line is read by a **keyword fallback**, clearly labelled, and still reviewed by the manager.
+11. **A release must cover every room the defect could affect.** "306 is clear" doesn't close G19 while it could still be in 307.
+12. **A release that doesn't say which defect** counts only if the room has exactly one open defect.
+13. **Corrections use event times.** A message timestamped earlier than existing records is placed at its own time, not at the time it was pasted.
+14. If the AI is unavailable or returns something invalid, the line is read by a **keyword fallback**, clearly labelled, and still reviewed by the manager.
 
 ## How decisions were checked
 
 * **Hand-worked answer first.** Before writing code, each room was worked out from the client email (see `PLAN.md` §2.3). The tests assert those answers: `301, 303, 305` at 3:45 pm, and `301, 303` after the practice lines.
 * **Case files guard.** `src/lib/data/case-files.test.ts` re-reads the original CSV and chat files and fails if the seed differs from them.
-* **Tests (260 in total):**
-  * 210 unit + integration tests (Vitest, real Postgres): rules engine edge cases (authority, ambiguity, event-time ordering, ties, missing data, unknown rooms, reopened defects, case-insensitive references), parser edge cases (12-hour times, header dates, wrapped lines, curly quotes, full-width pipes, size limits), AI reader with a mock model (valid, invalid, skipped, failed, non-JSON), keyword fallback, idempotent apply, stale-preview 409, concurrent applies, self-seeding under concurrent first requests, reset, export escaping, audit trail.
+* **Tests (265 in total):**
+  * 215 unit + integration tests (Vitest, real Postgres): rules engine edge cases (authority, ambiguity, event-time ordering, ties, missing data, unknown rooms, reopened defects, case-insensitive references), parser edge cases (12-hour times, header dates, wrapped lines, curly quotes, full-width pipes, size limits), AI reader with a mock model (valid, invalid, skipped, failed, non-JSON), keyword fallback, idempotent apply, stale-preview 409, concurrent applies, self-seeding under concurrent first requests, reset, export escaping, audit trail.
   * 35 HTTP tests against the production server: every route, status codes, malformed JSON, oversized bodies, wrong methods, SQL- and HTML-looking text, ETag/304, rate limits.
   * 15 browser tests in Chrome (Playwright): full review → correct → apply → replay flow, evidence drill-down, stale preview recovery, reset confirmation, copy and download, keyboard use, live update from another tab, no console errors, phone layout.
 

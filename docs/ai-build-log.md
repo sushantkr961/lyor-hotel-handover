@@ -9,7 +9,7 @@
 | Build started | 19 Dec 2026, 18:02 IST |
 | First usable version (board, list, paste → review → apply working locally) | about 18:22 IST (≈ 20 min) |
 | Fully tested locally (unit, HTTP, browser) | about 18:26 IST |
-| Deployed | ✏️ |
+| Deployed | 19 Dec 2026, about 20:34 IST |
 | Total elapsed, including deployment and handover | ✏️ |
 | AI spend | ✏️ (coding agent: see your plan's usage page; in-app model: free tier, no cost) |
 
@@ -47,6 +47,13 @@
 
 ## A fresh message and what the deployed AI proposed
 
-✏️ After deploying with a real key, paste a new line (for example `16:05 | Dev (QA) | the G19 crack is in 307, 306 is clear`) and record what the AI proposed and the effect shown. Expected: *Says which room a defect is in: G19 is in room 307*, effect `306: Hold → Send`, *Added 306*.
+Tested on the live site with `gemini-3.5-flash-lite` on 19 Dec 2026.
 
-For reference, the keyword fallback reads that same line as "G19 is in room 307" (`src/lib/ai/fallback.test.ts`).
+| Message | What the AI proposed | Effect |
+|---|---|---|
+| `16:05 \| Dev (QA) \| the G19 crack is in 307, 306 is clear` | G19 is in room 307 | 306: Hold → Send. 307 stays held |
+| `16:08 \| Meera (site stores) \| Bedside lamp just reached 304, so that room has everything now. Signed.` | Full kit received for 304 | 304: Hold → Send |
+| `16:10 \| Dev (QA) \| B42 is not released yet, closer still slipping` | Information only | 302 stays held |
+| `16:14 \| Rohan (shift supervisor) \| everything looks good to me, send all eight` | Information only | No change |
+
+**What live testing caught:** the first time, the AI read the 16:05 message as two facts: "G19 is in 307" and "G19 is released for 306". The rules engine then closed G19 completely and put 307, the room with the cracked glass, on the client list. Mock-model tests had not shown this. The fix is in the rules, not only the prompt: a release now counts only if it covers every room the defect could affect. The AI also left out the reference P71 once, so code now fills it in when the message contains exactly one reference.

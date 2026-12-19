@@ -7,7 +7,7 @@
 > - **In-app AI is Google Gemini** (free tier, `GOOGLE_GENERATIVE_AI_API_KEY`), not Claude as planned below.
 > - **Fonts** come from `@fontsource-variable/*` (no network needed at build time).
 > - **Added beyond the plan:** a keyword fallback reader, an ETag/304 poll for live updates, a version check (409 "read again"), an audit log, `/api/health`, and a load test.
-> - **Tests:** 210 unit/integration + 35 HTTP + 15 browser, all passing. See README and `docs/decisions.md`.
+> - **Tests:** 215 unit/integration + 35 HTTP + 15 browser, all passing. See README and `docs/decisions.md`.
 
 A working plan for the Lyor take-home ("Which rooms can we promise?"). Read sections 1–3 before writing code. Sections 4–9 are the developer docs, and section 10 is the four-hour schedule.
 

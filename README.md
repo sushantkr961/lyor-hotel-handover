@@ -174,7 +174,7 @@ Errors use one format: `{ "error": { "code", "message", "details?" } }`.
 
 | Suite | Tests | Command |
 |---|---|---|
-| Unit and integration | 210 | `pnpm test` |
+| Unit and integration | 215 | `pnpm test` |
 | HTTP API | 35 | `API_BASE_URL=http://localhost:3000 pnpm test:api` |
 | Browser, desktop and mobile | 15 | `pnpm test:e2e` |
 
@@ -182,10 +182,12 @@ The API and browser suites need a running app. **They reset its records**, so us
 
 ```bash
 pnpm build
-DISABLE_RATE_LIMIT=1 pnpm start            # browser tests; leave this variable out for API tests
+GOOGLE_GENERATIVE_AI_API_KEY= DISABLE_RATE_LIMIT=1 pnpm start   # for API tests, leave out DISABLE_RATE_LIMIT
 pnpm exec playwright install chromium      # first time only
 pnpm test:e2e                              # in a second terminal
 ```
+
+The automated tests run without an AI key, because some of them check the keyword reader's exact wording.
 
 Code checks: `pnpm lint` and `pnpm typecheck`. On a fresh clone, run `pnpm build` once before `pnpm typecheck`, because Next.js generates some of the types.
 
@@ -233,7 +235,7 @@ To deploy your own copy:
 
 ## Known limitations
 
-- **The AI path hasn't been run with a live key.** It is tested with a mock model, and the fallback was checked against the real API with an invalid key.
+- **AI readings can vary, and Gemini is sometimes briefly overloaded.** The app retries, then uses the keyword reader. The manager reviews every reading either way.
 - **The free Gemini tier has usage limits, and Google may use its content to improve products.** Use fictional data only. If a limit is reached, the keyword reader takes over.
 - **The keyword reader is simple.** It handles negatives such as "not released yet", but unusual wording may still need correcting.
 - **There is one shared demo shift and no sign-in.** Sender names come from the pasted chat and aren't verified.

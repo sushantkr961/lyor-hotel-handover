@@ -90,7 +90,7 @@ export async function interpretLines(lines: ParsedLine[], ctx: InterpretContext,
       system: SYSTEM_PROMPT,
       prompt: buildPrompt(lines, ctx),
       output: Output.object({ schema: modelOutputSchema }),
-      maxRetries: 1,
+      maxRetries: 3, // the free Gemini tier sometimes answers 503 "high demand" for a few seconds
       abortSignal: AbortSignal.timeout(opts.timeoutMs ?? 20_000),
     });
     output = result.output;

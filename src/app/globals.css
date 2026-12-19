@@ -1,26 +1,67 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/public-sans/index.css";
+
+/*
+ * Lyor handover desk — design tokens.
+ * Concept: a hotel key board. Brass room tags hang on a "Send" rail; held tags hang lower with a slip.
+ * Plaster (cool, not cream) background, corridor-ink text, brass as the only warm accent,
+ * green/red reserved for send/hold meaning and never used as decoration.
+ */
+@theme {
+  --color-plaster: #f3f4f1;
+  --color-plaster-deep: #e7e9e4;
+  --color-paper: #fdfdfb;
+  --color-ink: #1e2a33;
+  --color-ink-soft: #46535d;
+  --color-brass: #a97c2f;
+  --color-brass-light: #d9b56f;
+  --color-brass-deep: #7d5a1d;
+  --color-cleared: #2e6a4f;
+  --color-cleared-wash: #e3efe8;
+  --color-hold: #b0283a;
+  --color-hold-wash: #f7e4e6;
+  --color-fog: #8b949a;
+  --color-rule: #cfd4d0;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-tag: 0.55rem;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-plaster);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "lnum" 1; /* room numbers and times line up */
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--color-brass-light);
+  color: var(--color-ink);
+}
+
+/* One visible focus style everywhere (keyboard users), never removed. */
+:where(a, button, input, textarea, select, [role="button"], [role="option"], [role="checkbox"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

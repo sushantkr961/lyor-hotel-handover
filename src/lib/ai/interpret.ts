@@ -1,10 +1,11 @@
 import "server-only";
-import { anthropic } from "@ai-sdk/anthropic";
+import { google } from "@ai-sdk/google";
 import { generateText, Output, type LanguageModel } from "ai";
 import { z } from "zod";
 import type { ParsedLine } from "../chat/parse-lines";
 import { EVENT_TYPES, type EventFields } from "../domain/types";
 import { eventFieldsSchema } from "../domain/validation";
+import { aiConfig } from "./config";
 import { fallbackRead, fallbackReadAll } from "./fallback";
 import type { InterpretContext, LineReading } from "./types";
 
@@ -63,8 +64,8 @@ export function buildPrompt(lines: Pick<ParsedLine, "lineNo" | "time" | "authorN
 }
 
 function defaultModel(): LanguageModel | null {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  return anthropic(process.env.AI_MODEL || "claude-haiku-5-5");
+  const { configured, model } = aiConfig();
+  return configured ? google(model) : null;
 }
 
 export interface InterpretOptions {
@@ -88,7 +89,6 @@ export async function interpretLines(lines: ParsedLine[], ctx: InterpretContext,
       system: SYSTEM_PROMPT,
       prompt: buildPrompt(lines, ctx),
       output: Output.object({ schema: modelOutputSchema }),
-      temperature: 0,
       maxRetries: 1,
       abortSignal: AbortSignal.timeout(opts.timeoutMs ?? 20_000),
     });

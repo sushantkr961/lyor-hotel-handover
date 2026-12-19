@@ -45,7 +45,7 @@ AUTH="$USER_NAME"
 URL="postgres://$AUTH@$HOST:$PORT/$DB"
 TEST_URL="postgres://$AUTH@$HOST:$PORT/$TEST_DB"
 
-# Write or update .env.local without touching other lines (e.g. ANTHROPIC_API_KEY)
+# Write or update .env.local without touching other lines (e.g. GOOGLE_GENERATIVE_AI_API_KEY)
 touch .env.local
 set_var() {
   local key="$1" value="$2"
@@ -57,8 +57,8 @@ set_var() {
 }
 set_var DATABASE_URL "$URL"
 set_var TEST_DATABASE_URL "$TEST_URL"
-grep -q "^AI_MODEL=" .env.local || set_var AI_MODEL "claude-haiku-5-5"
-grep -q "^ANTHROPIC_API_KEY=" .env.local || set_var ANTHROPIC_API_KEY ""
+grep -q "^AI_MODEL=" .env.local || set_var AI_MODEL "gemini-3.8-flash"
+grep -q "^GOOGLE_GENERATIVE_AI_API_KEY=" .env.local || set_var GOOGLE_GENERATIVE_AI_API_KEY ""
 echo "✓ .env.local points at $DB"
 
 pnpm db:migrate

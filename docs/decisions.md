@@ -20,8 +20,8 @@
 
 * **Hand-worked answer first.** Before writing code, each room was worked out from the client email (see `PLAN.md` §2.3). The tests assert those answers: `301, 303, 305` at 3:45 pm, and `301, 303` after the practice lines.
 * **Case files guard.** `src/lib/data/case-files.test.ts` re-reads the original CSV and chat files and fails if the seed differs from them.
-* **Tests (258 in total):**
-  * 208 unit + integration tests (Vitest, real Postgres): rules engine edge cases (authority, ambiguity, event-time ordering, ties, missing data, unknown rooms, reopened defects, case-insensitive references), parser edge cases (12-hour times, header dates, wrapped lines, curly quotes, full-width pipes, size limits), AI reader with a mock model (valid, invalid, skipped, failed, non-JSON), keyword fallback, idempotent apply, stale-preview 409, concurrent applies, self-seeding under concurrent first requests, reset, export escaping, audit trail.
+* **Tests (260 in total):**
+  * 210 unit + integration tests (Vitest, real Postgres): rules engine edge cases (authority, ambiguity, event-time ordering, ties, missing data, unknown rooms, reopened defects, case-insensitive references), parser edge cases (12-hour times, header dates, wrapped lines, curly quotes, full-width pipes, size limits), AI reader with a mock model (valid, invalid, skipped, failed, non-JSON), keyword fallback, idempotent apply, stale-preview 409, concurrent applies, self-seeding under concurrent first requests, reset, export escaping, audit trail.
   * 35 HTTP tests against the production server: every route, status codes, malformed JSON, oversized bodies, wrong methods, SQL- and HTML-looking text, ETag/304, rate limits.
   * 15 browser tests in Chrome (Playwright): full review → correct → apply → replay flow, evidence drill-down, stale preview recovery, reset confirmation, copy and download, keyboard use, live update from another tab, no console errors, phone layout.
 

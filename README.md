@@ -89,8 +89,8 @@ pnpm db:migrate
 |---|---|---|
 | `DATABASE_URL` | Yes | PostgreSQL connection for the app |
 | `TEST_DATABASE_URL` | For tests | Separate test database. **It is wiped on every test run** |
-| `ANTHROPIC_API_KEY` | No | Turns on AI reading. Without it, the keyword reader is used |
-| `AI_MODEL` | No | Model that reads messages. Default: `claude-haiku-5-5` |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | No | Turns on AI reading with a free [Google AI Studio](https://aistudio.google.com/apikey) key. Without it, the keyword reader is used |
+| `AI_MODEL` | No | Model that reads messages. Default: `gemini-3.8-flash` |
 | `DB_POOL_MAX` | No | Maximum database connections per instance. Default: `5` |
 
 Keep real keys in `.env.local`, which git ignores.
@@ -136,7 +136,7 @@ A room goes on the client list only when **all four** conditions are met:
 | The full room kit is confirmed | Meera (site stores) |
 | It has no open blocking defect | Dev (QA lead) releases defects |
 
-**Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI, PostgreSQL with Drizzle ORM, Zod, Vercel AI SDK with Claude, Vitest and Playwright.
+**Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI, PostgreSQL with Drizzle ORM, Zod, Vercel AI SDK with Google Gemini, Vitest and Playwright.
 
 ## Product decisions
 
@@ -174,7 +174,7 @@ Errors use one format: `{ "error": { "code", "message", "details?" } }`.
 
 | Suite | Tests | Command |
 |---|---|---|
-| Unit and integration | 208 | `pnpm test` |
+| Unit and integration | 210 | `pnpm test` |
 | HTTP API | 35 | `API_BASE_URL=http://localhost:3000 pnpm test:api` |
 | Browser, desktop and mobile | 15 | `pnpm test:e2e` |
 
@@ -227,13 +227,14 @@ To deploy your own copy:
 1. Create the database and copy its pooled connection string.
 2. Create the tables: `DATABASE_URL="<connection string>" pnpm db:migrate`.
 3. Import this repository into Vercel.
-4. Set `DATABASE_URL`, `ANTHROPIC_API_KEY` and `AI_MODEL`, then deploy.
+4. Set `DATABASE_URL`, `GOOGLE_GENERATIVE_AI_API_KEY` and `AI_MODEL`, then deploy.
 5. Keep the app close to its database. [`vercel.json`](vercel.json) runs it in Singapore (`sin1`), so change this if your database is elsewhere.
-6. Set a spending limit for the API key, because the demo has no sign-in.
+6. Keep the Gemini project on the free tier, or set a spending limit, because the demo has no sign-in.
 
 ## Known limitations
 
 - **The AI path hasn't been run with a live key.** It is tested with a mock model, and the fallback was checked against the real API with an invalid key.
+- **The free Gemini tier has usage limits, and Google may use its content to improve products.** Use fictional data only. If a limit is reached, the keyword reader takes over.
 - **The keyword reader is simple.** It handles negatives such as "not released yet", but unusual wording may still need correcting.
 - **There is one shared demo shift and no sign-in.** Sender names come from the pasted chat and aren't verified.
 - **Applied messages can't be undone one at a time.** Reset restores everything.

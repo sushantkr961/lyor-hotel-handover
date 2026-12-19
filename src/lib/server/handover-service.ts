@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { aiConfig } from "../ai/config";
 import { interpretLines, type InterpretOptions } from "../ai/interpret";
 import type { InterpretContext, LineReading } from "../ai/types";
 import { fingerprint } from "../chat/fingerprint";
@@ -18,10 +19,6 @@ export interface StateDTO {
   evidence: Evidence;
   result: EvaluationResult;
   ai: { configured: boolean; model: string };
-}
-
-function aiInfo() {
-  return { configured: Boolean(process.env.ANTHROPIC_API_KEY), model: process.env.AI_MODEL || "claude-haiku-5-5" };
 }
 
 /** First visit on an empty database loads the 3:45 pm records, so a reviewer never has to run a script. */
@@ -45,7 +42,7 @@ export async function getState(db: Db = getDb()): Promise<StateDTO> {
     async (tx) => {
       const version = (await repo.getVersion(tx)) ?? 0;
       const evidence = await repo.loadEvidence(tx);
-      return { version, evidence, result: evaluate(evidence), ai: aiInfo() };
+      return { version, evidence, result: evaluate(evidence), ai: aiConfig() };
     },
     { isolationLevel: "repeatable read", accessMode: "read only" },
   );

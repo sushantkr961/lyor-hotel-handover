@@ -4,9 +4,10 @@
 > - **Next.js 16.5** (Cache Components on): database reads sit inside `<Suspense>`, and GET routes call `connection()`.
 > - **AI SDK v7:** structured output uses `generateText` + `Output.object` (`generateObject` is the older API).
 > - **shadcn/ui components were written by hand on Radix** in the shadcn pattern (the shadcn registry wasn't reachable from the build workspace). Same result: the components live in `src/components/ui`, and on your Mac `pnpm dlx shadcn@latest add …` works if you want more.
+> - **In-app AI is Google Gemini** (free tier, `GOOGLE_GENERATIVE_AI_API_KEY`), not Claude as planned below.
 > - **Fonts** come from `@fontsource-variable/*` (no network needed at build time).
 > - **Added beyond the plan:** a keyword fallback reader, an ETag/304 poll for live updates, a version check (409 "read again"), an audit log, `/api/health`, and a load test.
-> - **Tests:** 208 unit/integration + 35 HTTP + 15 browser, all passing. See README and `docs/decisions.md`.
+> - **Tests:** 210 unit/integration + 35 HTTP + 15 browser, all passing. See README and `docs/decisions.md`.
 
 A working plan for the Lyor take-home ("Which rooms can we promise?"). Read sections 1–3 before writing code. Sections 4–9 are the developer docs, and section 10 is the four-hour schedule.
 

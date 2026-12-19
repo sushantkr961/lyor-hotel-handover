@@ -11,12 +11,12 @@
 | Fully tested locally (unit, HTTP, browser) | about 18:26 IST |
 | Deployed | ✏️ |
 | Total elapsed, including deployment and handover | ✏️ |
-| AI spend | ✏️ (coding agent: see your plan's usage page; in-app model: Anthropic console) |
+| AI spend | ✏️ (coding agent: see your plan's usage page; in-app model: free tier, no cost) |
 
 ## Tools and why
 
 * **Coding agent: Claude (Anthropic), working agentically** (planning, writing code, running tests and a real browser in a workspace). Chosen because it can run the whole loop itself (write → run tests against Postgres → drive Chrome → look at screenshots → fix), which is what a four-hour build with deployment needs.
-* **In-app model: Claude Haiku (`claude-haiku-5-5`) through the Vercel AI SDK, with structured output.** Reading a chat line into a few typed fields is a small extraction task, so the fast, cheap model is the right fit. Accuracy matters less there because the rules (authority, ambiguity, time order) live in code, and the manager reviews every reading. The model can be changed with `AI_MODEL`.
+* **In-app model: Google Gemini (`gemini-3.8-flash`) through the Vercel AI SDK, with structured output.** Reading a chat line into a few typed fields is a small extraction task, so a fast Flash model fits, and Google offers it on a free tier. The first version was built for Claude Haiku; it was switched to avoid paying for API use. The AI SDK kept that change to one small file and one import. Accuracy matters less here because the rules (authority, ambiguity, time order) live in code, and the manager reviews every reading. The model can be changed with `AI_MODEL`.
 * **Fallback:** a keyword reader, so the app keeps working without a key or during an outage, and says so.
 
 ## Example 1: the plan and the rules engine

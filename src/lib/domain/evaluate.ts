@@ -171,6 +171,10 @@ export function evaluate(evidence: Evidence): EvaluationResult {
           notes.push({ ...base, rooms: affected, label: `${author} released a defect`, counted: false, note: "Doesn't count yet: the room has more than one open defect and the message doesn't say which." });
         } else if (!target) {
           notes.push({ ...base, rooms: affected, label: `${author} released ${e.defectRef ?? "a defect"}`, counted: false, note: "No matching open defect found." });
+        } else if (rooms.length && target.rooms.some((r) => !rooms.includes(r))) {
+          // "306 is clear" must not close a defect that may be in 307.
+          const left = target.rooms.filter((r) => !rooms.includes(r)).join(", ");
+          notes.push({ ...base, rooms: uniq([...affected, ...rooms]), label: `${author} released ${target.ref} for ${rooms.join(", ")}`, counted: false, note: `Doesn't count: ${target.ref} could still affect ${left}, which this message doesn't release.` });
         } else {
           target.open = false;
           target.sources.push(source);

@@ -36,6 +36,15 @@ describe("interpretLines with an AI model", () => {
     expect(r[0].events[0]).toMatchObject({ type: "defect_room_identified", defectRef: "G19", rooms: [307] }); // upper-cased, de-duplicated
   });
 
+  it("fills in a defect reference the model left out, but never guesses between two", async () => {
+    const opened = { type: "defect_opened", defectRef: null, rooms: [305], severity: "blocking", ambiguous: false, disposition: null, kitStatus: null, summary: "Door won't open" };
+    const model = modelReturning({ lines: [{ lineNo: 1, confidence: 1, reason: "x", events: [opened, { ...opened, type: "info_only" }] }] });
+    const one = await interpretLines(lines("15:47 | Dev (QA) | P71: door in room 305 will not open"), ctx, { model });
+    expect(one[0].events.map((e) => e.defectRef)).toEqual(["P71", null]);
+    const two = await interpretLines(lines("15:47 | Dev (QA) | P71 and P72: door in room 305 will not open"), ctx, { model });
+    expect(two[0].events[0].defectRef).toBeNull();
+  });
+
   it("drops invalid events and falls back when none are valid", async () => {
     const model = modelReturning({ lines: [{ lineNo: 1, confidence: 0.8, reason: "x", events: [{ type: "defect_opened", defectRef: null, rooms: [], severity: null, ambiguous: false, disposition: null, kitStatus: null, summary: "?" }] }] });
     const r = await interpretLines(lines("16:05 | Dev (QA) | room 301 window won't lock, blocking"), ctx, { model });

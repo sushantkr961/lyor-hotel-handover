@@ -6,7 +6,7 @@ import type { ParsedLine } from "../chat/parse-lines";
 import { EVENT_TYPES, type EventFields } from "../domain/types";
 import { eventFieldsSchema } from "../domain/validation";
 import { aiConfig } from "./config";
-import { fallbackRead, fallbackReadAll } from "./fallback";
+import { fallbackRead, fallbackReadAll, onlyRef } from "./fallback";
 import type { InterpretContext, LineReading } from "./types";
 
 /**
@@ -48,8 +48,9 @@ Event types:
 - info_only: anything else: forwards of earlier messages, status claims ("all rooms look ready"), questions, logistics, chit-chat.
 
 Rules:
-- Use the defect reference if the message gives one. If it doesn't but clearly refers to an open defect listed below (same room, same issue), use that reference. Otherwise null.
+- Always copy the defect reference if the message gives one, such as "P71" in "P71: the door is stuck". If it doesn't but clearly refers to an open defect listed below (same room, same issue), use that reference. Otherwise null.
 - Only use room numbers that appear in the message or that belong to the referenced defect. Never invent rooms.
+- When a message says which room an ambiguous defect is in, record only defect_room_identified for it. "G19 is in 307, 306 is clear" is not a release: G19 is still open in 307.
 - A forwarded or repeated message is info_only.
 - One message can hold several events (e.g. a release and a new defect).
 - If you are unsure, say so with a low confidence rather than guessing.`;
@@ -106,7 +107,7 @@ export async function interpretLines(lines: ParsedLine[], ctx: InterpretContext,
     }
     const valid: EventFields[] = [];
     for (const raw of entry.events) {
-      const parsed = eventFieldsSchema.safeParse({ ...raw, rooms: [...new Set(raw.rooms)].sort((a, b) => a - b), summary: raw.summary?.trim() || line.body.slice(0, 120) });
+      const parsed = eventFieldsSchema.safeParse({ ...raw, defectRef: raw.defectRef ?? (raw.type.startsWith("defect_") ? onlyRef(line.body) : null), rooms: [...new Set(raw.rooms)].sort((a, b) => a - b), summary: raw.summary?.trim() || line.body.slice(0, 120) });
       if (parsed.success) valid.push(parsed.data);
     }
     if (entry.events.length > 0 && valid.length === 0) {

@@ -368,3 +368,26 @@ describe("evidence tone", () => {
     expect(r.decisions.flatMap((d) => d.evidence).filter((e) => e.counted).every((e) => !e.rejected)).toBe(true);
   });
 });
+
+describe("a release that names only some of a defect's rooms", () => {
+  const identified = ev({ type: "defect_room_identified", defectRef: "G19", rooms: [307] });
+  const clear306 = ev({ type: "defect_released", defectRef: "G19", rooms: [306] });
+
+  it.each([
+    ["identified first", [identified, clear306]],
+    ["released first", [clear306, identified]],
+  ])("'G19 is in 307, 306 is clear' releases 306 and keeps 307 held (%s)", (_name, events) => {
+    const r = evaluate(seedWith(msg("16:05 | Dev (QA) | the G19 crack is in 307, 306 is clear", events)));
+    expect(r.clientList).toEqual([301, 303, 305, 306]);
+    expect(decision(r, 307).blockers[0].missing).toContain("G19");
+  });
+  it("'306 is clear' alone doesn't close G19, and says why", () => {
+    const r = evaluate(seedWith(msg("16:05 | Dev (QA) | 306 is cleared", [ev({ type: "defect_released", rooms: [306] })])));
+    expect(r.clientList).toEqual([301, 303, 305]);
+    expect(decision(r, 307).evidence.at(-1)?.note).toBe("Doesn't count: G19 could still affect 307, which this message doesn't release.");
+  });
+  it("a release naming every room still counts", () => {
+    const r = evaluate(seedWith(msg("16:05 | Dev (QA) | G19 cleared in 306 and 307", [ev({ type: "defect_released", defectRef: "G19", rooms: [306, 307] })])));
+    expect(r.clientList).toEqual([301, 303, 305, 306, 307]);
+  });
+});

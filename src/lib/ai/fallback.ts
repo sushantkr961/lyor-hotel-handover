@@ -21,6 +21,12 @@ function findRef(text: string, rooms: number[]): string | null {
   return null;
 }
 
+/** The one defect reference in a message, or null if there are none or several. */
+export function onlyRef(text: string): string | null {
+  const refs = new Set([...text.matchAll(REF)].map((m) => m[1]));
+  return refs.size === 1 ? [...refs][0] : null;
+}
+
 const has = (text: string, re: RegExp) => re.test(text);
 
 const NEGATION = /\b(not|never|cannot|no(?! longer)|yet to|unable to|(is|are|was|were|has|have|had|do|does|did|ca|could|wo|would|should)n'?t)\b/;

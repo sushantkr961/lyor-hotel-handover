@@ -1,6 +1,6 @@
 # AI build log
 
-> Fill in the blanks marked ✏️ before submitting. Everything else is a factual record of how this build went.
+A factual record of how this build went.
 
 ## Timing
 
@@ -9,9 +9,11 @@
 | Build started | 19 Dec 2026, 18:02 IST |
 | First usable version (board, list, paste → review → apply working locally) | about 18:22 IST (≈ 20 min) |
 | Fully tested locally (unit, HTTP, browser) | about 18:26 IST |
-| Deployed | 19 Dec 2026, about 20:34 IST |
-| Total elapsed, including deployment and handover | ✏️ |
-| AI spend | ✏️ (coding agent: see your plan's usage page; in-app model: free tier, no cost) |
+| Second test round, keyword reader fix and README, code on GitHub | 19:13 to 19:32 IST |
+| Deployed | about 20:34 IST |
+| Live AI switched to Gemini, tested and fixed on the live site | 20:40 to 20:56 IST |
+| Total elapsed, including deployment and handover | about 2 h 55 min (18:02 to 20:57 IST) |
+| AI spend | Coding agent: unavailable. In-app model: no cost (Gemini free tier) |
 
 ## Tools and why
 

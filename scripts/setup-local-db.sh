@@ -57,7 +57,7 @@ set_var() {
 }
 set_var DATABASE_URL "$URL"
 set_var TEST_DATABASE_URL "$TEST_URL"
-grep -q "^AI_MODEL=" .env.local || set_var AI_MODEL "gemini-3.8-flash"
+grep -q "^AI_MODEL=" .env.local || set_var AI_MODEL "gemini-3.5-flash-lite"
 grep -q "^GOOGLE_GENERATIVE_AI_API_KEY=" .env.local || set_var GOOGLE_GENERATIVE_AI_API_KEY ""
 echo "✓ .env.local points at $DB"
 

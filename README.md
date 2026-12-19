@@ -90,7 +90,7 @@ pnpm db:migrate
 | `DATABASE_URL` | Yes | PostgreSQL connection for the app |
 | `TEST_DATABASE_URL` | For tests | Separate test database. **It is wiped on every test run** |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | No | Turns on AI reading with a free [Google AI Studio](https://aistudio.google.com/apikey) key. Without it, the keyword reader is used |
-| `AI_MODEL` | No | Model that reads messages. Default: `gemini-3.8-flash` |
+| `AI_MODEL` | No | Model that reads messages. Default: `gemini-3.5-flash-lite` |
 | `DB_POOL_MAX` | No | Maximum database connections per instance. Default: `5` |
 
 Keep real keys in `.env.local`, which git ignores.

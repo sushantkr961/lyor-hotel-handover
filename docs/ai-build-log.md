@@ -6,13 +6,13 @@ A factual record of how this build went.
 
 | | |
 |---|---|
-| Build started | 19 Dec 2026, 18:02 IST |
-| First usable version (board, list, paste → review → apply working locally) | about 18:22 IST (≈ 20 min) |
+| Build started | 19 Dec 2026, 18:00 IST |
+| First usable version (board, list, paste → review → apply working locally) | about 18:22 IST (≈ 22 min) |
 | Fully tested locally (unit, HTTP, browser) | about 18:26 IST |
 | Second test round, keyword reader fix and README, code on GitHub | 19:13 to 19:32 IST |
 | Deployed | about 20:34 IST |
 | Live AI switched to Gemini, tested and fixed on the live site | 20:40 to 20:56 IST |
-| Total elapsed, including deployment and handover | about 2 h 55 min (18:02 to 20:57 IST) |
+| Total elapsed, including deployment and handover | about 3 hours (18:00 to 21:00 IST) |
 | AI spend | Coding agent: unavailable. In-app model: no cost (Gemini free tier) |
 
 ## Tools and why

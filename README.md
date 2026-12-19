@@ -8,6 +8,8 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-4169E1?logo=postgresql&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
+**[Open the live demo](https://lyor-hotel-handover.vercel.app)** (no sign-in needed)
+
 It's 3:45 pm on a hotel's opening day. The supervisor says all eight rooms look ready, and the front desk is about to issue keys. But the inspections, kit receipts and site chat tell a different story.
 
 This app turns those records into a client list the shift manager can trust. New site messages are pasted in, read into facts, reviewed by the manager, and then checked against fixed rules. **AI reads the messages. It never decides which rooms are released.**
@@ -218,13 +220,16 @@ Other commands: `pnpm db:seed` reloads the starting records, `pnpm db:studio` op
 
 ## Deployment
 
-The app isn't deployed yet. It is designed for [Vercel](https://vercel.com) with a hosted PostgreSQL database such as [Neon](https://neon.tech):
+The live demo runs at <https://lyor-hotel-handover.vercel.app> on [Vercel](https://vercel.com), with a [Neon](https://neon.tech) PostgreSQL database. Every push to `main` deploys automatically.
+
+To deploy your own copy:
 
 1. Create the database and copy its pooled connection string.
 2. Create the tables: `DATABASE_URL="<connection string>" pnpm db:migrate`.
 3. Import this repository into Vercel.
 4. Set `DATABASE_URL`, `ANTHROPIC_API_KEY` and `AI_MODEL`, then deploy.
-5. Set a spending limit for the API key, because the demo has no sign-in.
+5. Keep the app close to its database. [`vercel.json`](vercel.json) runs it in Singapore (`sin1`), so change this if your database is elsewhere.
+6. Set a spending limit for the API key, because the demo has no sign-in.
 
 ## Known limitations
 
